@@ -241,6 +241,7 @@ mvn clean install -PbuildImage -Dimage.registry=DockerhubId
 8. Build docker image and push it to dockerhub
 ```
 mvn clean install -PbuildAndPushImage -Dimage.registry=DockerhubId
+```
 
 <details>
 
