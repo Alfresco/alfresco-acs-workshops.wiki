@@ -21,7 +21,7 @@ This lab describes:
 
 <details>
 
-<summary><strong>You can validate that installed prerequisites by following the commands:</strong></summary>  
+<summary><strong>You can validate the installed prerequisites by running the following the commands:</strong></summary>  
 
 *Git:*
 ```
