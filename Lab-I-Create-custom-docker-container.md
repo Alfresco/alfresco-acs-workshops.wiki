@@ -62,15 +62,15 @@ docker-compose version 1.23.2, build 1110ad01
 
 ### Creating Dockerfile:
 
- * Documentation on how to create custom docker image without a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image.md)
- * Documentation on how to create a custom docker image using only a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image-using-existing-docker-image.md)
+ * Documentation on how to create a custom Docker image without a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image.md)
+ * Documentation on how to create a custom Docker image using only a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image-using-existing-docker-image.md)
 
 1. Build *hello-world-amp* to generate AMP file extension.
-Navigat to hello-world-amp and run the following command:
+Navigate to hello-world-amp and run the following command:
 
 ```$PATH\hello-world-amp > mvn clean install```
 
-2. Navigato to *$PATH\hello-world-amp\repo-amp\target* and confirm that the amp file is created:
+2. Navigate to *$PATH\hello-world-amp\repo-amp\target* and confirm that the amp file is created:
 
 ```
 ls -l
@@ -88,7 +88,7 @@ drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 test-classes/
 
 3. Create a new file named *Dockerfile* and add the following content to it:
 ```
-# Docker image to customize
+# Docker image to customise
 FROM alfresco/alfresco-content-repository-community:6.1.2-ga
 
 # Copy AMP file into tomcat/amps folder on the docker container
@@ -118,7 +118,7 @@ aepure/ace-hello-world                           latest              ed909c01c4a
 <summary><strong>Troubleshooting:</strong></summary>
 <strong>Docker container suddenly dies:</strong>
 
-This issue is common with MacOS and Windows, the problem is usually low RAM memory allocated to the docker daemon, this value can be modified by executing the following steps:
+This issue is common with MacOS and Windows, the problem is usually low RAM memory allocated to the Docker daemon, this value can be modified by executing the following steps:
 
 1. right click on the docker icon and go to "Setting" menu.
 
