@@ -98,6 +98,20 @@ COPY target/hello-world-repo-amp-*.amp /usr/local/tomcat/amps/
 RUN java -jar /usr/local/tomcat/alfresco-mmt/alfresco-mmt*.jar install \
               /usr/local/tomcat/amps /usr/local/tomcat/webapps/alfresco -directory -nobackup -force
 ```
+4. Save the file with no extension.
+
+### Building custom docker image:
+1. Open a terminal tab and navigate to the Dockerfile location
+2. Run the following command to build the custom docker image:
+```
+> docker build . -t ace-hello-world
+```
+3. List docker images to verify that the image has been created:
+```
+>docker images
+REPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE
+aepure/ace-hello-world                           latest              ed909c01c4a6        27 hours ago        2.07GB
+```
 
 <details>
 
