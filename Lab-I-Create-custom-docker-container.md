@@ -58,6 +58,47 @@ docker-compose version 1.23.2, build 1110ad01
 ```
 </details>
 
+##### Clone [hello-world-amp](https://github.com/Alfresco/alfresco-acs-workshops), this AMP is compatible with ACS 6.1 and it would be used to create a custom alfresco-content-repository-community docker image. 
+
+### Creating Dockerfile:
+
+ * Documentation on how to create custom docker image without a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image.md)
+ * Documentation on how to create a custom docker image using only a Dockerfile can be found [here](https://github.com/Alfresco/acs-packaging/blob/master/docs/create-custom-image-using-existing-docker-image.md)
+
+1. Build *hello-world-amp* to generate AMP file extension.
+Navigat to hello-world-amp and run the following command:
+
+```$PATH\hello-world-amp > mvn clean install```
+
+2. Navigato to *$PATH\hello-world-amp\repo-amp\target* and confirm that the amp file is created:
+
+```
+ls -l
+total 16
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 classes/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 generated-sources/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 generated-test-sources/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 hello-world-repo-amp-1.0-SNAPSHOT/
+-rw-r--r-- 1 P3700654 1049089 14924 Jan 28 20:40 hello-world-repo-amp-1.0-SNAPSHOT.amp
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 maven-archiver/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 maven-status/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 surefire-reports/
+drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 test-classes/
+```
+
+3. Create a new file named *Dockerfile* and add the following content to it:
+```
+# Docker image to customize
+FROM alfresco/alfresco-content-repository-community:6.1.2-ga
+
+# Copy AMP file into tomcat/amps folder on the docker container
+COPY target/hello-world-repo-amp-*.amp /usr/local/tomcat/amps/
+
+# Install amps on alfresco repository
+RUN java -jar /usr/local/tomcat/alfresco-mmt/alfresco-mmt*.jar install \
+              /usr/local/tomcat/amps /usr/local/tomcat/webapps/alfresco -directory -nobackup -force
+```
+
 <details>
 
 <summary><strong>Troubleshooting:</strong></summary>
