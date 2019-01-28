@@ -4,9 +4,9 @@
 ### Lab Overview:
 
 This lab describes:
- *  Short Docker introduction, build custom image, start a docker container, kill a docker container, bash into a container, run commands inside a container, output container logs, all that is needed for customizing and troubleshooting personalized alfresco deployment.
- * Integration of maven fabric8 plugin into AMPs maven projects and how to properly configure the plugin.
- * Deploy a custom alfresco repository docker image using docker-compose.
+ * A short Docker introduction. A number of howtos: building custom image, starting a Docker container, killing a Docker container, bashing into a container, running commands inside a container, outputting container logs, everything that is needed for customising and troubleshooting personalised Alfresco deployment.
+ * Integration of maven fabric8 plugin into AMP maven projects and how to properly configure the plugin.
+ * Deploying a custom Alfresco Repository Docker image using docker-compose.
 
 ### Before we start:
 #### Prerequisites:
