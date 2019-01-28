@@ -86,7 +86,7 @@ drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 surefire-reports/
 drwxr-xr-x 1 P3700654 1049089     0 Jan 28 20:40 test-classes/
 ```
 
-3. Create a new file named *Dockerfile* and add the following content to it:
+3. Create a new file named *$PATH\hello-world-amp\repo-amp\Dockerfile* and add the following content to it:
 ```
 # Docker image to customise
 FROM alfresco/alfresco-content-repository-community:6.1.2-ga
