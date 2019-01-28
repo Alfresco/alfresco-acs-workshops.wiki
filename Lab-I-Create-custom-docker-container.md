@@ -127,6 +127,27 @@ services:
 docker-compose up
 ```
 
+### Validate installed AMP:
+1. Navigate to http://localhost:8082/api-explorer/
+2. Select *Discovery API* tab from API Definition
+3. Try out the GET /discovery API 
+```
+        {
+          "id": "hello-world-repo-amp",
+          "title": "Hello World Repository AMP Module",
+          "description": "Repository Hello World V0 API",
+          "version": "1.0-SNAPSHOT",
+          "installDate": "2019-01-27T19:00:14.998+0000",
+          "installState": "INSTALLED",
+          "versionMin": "6.1",
+          "versionMax": "999"
+        },
+```
+4. Verify that hello-world webscript is working by navigating to http://localhost:8082/alfresco/s/sample/helloworld
+```
+Message: 'Hello from JS!' 'HelloFromJava'
+```
+
 <details>
 
 <summary><strong>Troubleshooting:</strong></summary>
