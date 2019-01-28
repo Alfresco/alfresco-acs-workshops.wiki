@@ -113,6 +113,20 @@ REPOSITORY                                       TAG                 IMAGE ID   
 aepure/ace-hello-world                           latest              ed909c01c4a6        27 hours ago        2.07GB
 ```
 
+### Deploy custom repository using docker-compose:
+1. Copy/clone docker-compose.yml from [acs-community-deployment](https://github.com/Alfresco/acs-community-deployment/blob/master/docker-compose/docker-compose.yml)
+2. Edit docker-compose.yml and change content repository image name and tag.
+```
+services:
+    alfresco:
+        image: ace-hello-world:latest
+        mem_limit: 1500m
+```
+3. Start up docker-compose
+```
+docker-compose up
+```
+
 <details>
 
 <summary><strong>Troubleshooting:</strong></summary>
