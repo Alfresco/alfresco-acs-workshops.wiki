@@ -279,4 +279,7 @@ This issue is common with MacOS and Windows, the problem is usually low RAM memo
 
 ![](https://github.com/Alfresco/alfresco-acs-workshops/blob/feature/lab1_images/dockerDaemonAdvancedTab.PNG)
 
+<strong>Executing docker container without sudo:</strong>
+Please follow the steps from : https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04#step-2-%E2%80%94-executing-the-docker-command-without-sudo-(optional)
+
 </details>
