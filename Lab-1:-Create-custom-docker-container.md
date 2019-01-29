@@ -31,6 +31,7 @@ This lab describes:
  * OpenJDK 11.0.1
  * Docker
  * Docker-compose
+ * Dockerhub account -> https://hub.docker.com/signup
 ##### Nice to have:
  * IDE (Intellij/Eclipse/etc)
  * Favorite Text Editor (Sublime Text/Notepad++/etc)
