@@ -38,6 +38,8 @@ export SSL_CERT_ARN=<ssl-cert-arn>
 export ACS_IMAGE_NAME=<acs-docker-image-name>
 export ACS_IMAGE_TAG=<acs-docker-image-tag>
 
+kubectl create namespace ${namespace}
+
 helm repo add alfresco-incubator https://kubernetes-charts.alfresco.com/incubator
 helm repo add alfresco-stable https://kubernetes-charts.alfresco.com/stable
 
