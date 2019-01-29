@@ -8,6 +8,22 @@ This lab describes:
  * Integration of maven fabric8 plugin into AMP maven projects and how to properly configure the plugin.
  * Deploying a custom Alfresco Repository Docker image using docker-compose.
 
+##### Table of Contents:
+[Before we start](#before-we-start)
+
+[Creating Dockerfile](#creating-dockerfile)
+
+[Building custom docker image](#building-custom-docker-image)
+
+[Deploy custom repository using docker-compose](#deploy-custom-repository-using-docker-compose)
+
+[Validate installed AMP](#validate-installed-amp)
+
+[Add fabric8-maven-plugin](#add-fabric8-maven-plugin)
+
+[Troubleshooting](#troubleshooting)
+<a name="headers"/>
+
 ### Before we start:
 #### Prerequisites:
  * Git
@@ -17,7 +33,7 @@ This lab describes:
  * Docker-compose
 ##### Nice to have:
  * IDE (Intellij/Eclipse/etc)
- * Text Editor (Sublime Text/Notepad++/etc)
+ * Favorite Text Editor (Sublime Text/Notepad++/etc)
 
 <details>
 
@@ -155,8 +171,8 @@ Message: 'Hello from JS!' 'HelloFromJava'
     <image.repository>aepure</image.repository>
     <image.name>ace-hello-world</image.name>
     <image.tag>latest</image.tag>
-    <registry.username></registry.username>
-    <registry.password></registry.password>
+    <registry.username>myUsername</registry.username>
+    <registry.password>myPassword</registry.password>
     <dependency.fabric8.version>3.5.37</dependency.fabric8.version>
 </properties>
 ```
