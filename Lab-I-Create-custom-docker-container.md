@@ -160,6 +160,8 @@ Message: 'Hello from JS!' 'HelloFromJava'
 <properties>
     <image.name>ace-hello-world</image.name>
     <image.tag>latest</image.tag>
+    <registry.username></registry.username>
+    <registry.password></registry.password>
     <dependency.fabric8.version>3.5.37</dependency.fabric8.version>
 </properties>
 ```
@@ -182,6 +184,10 @@ target/docker/
                                 <dockerFileDir>${project.basedir}/</dockerFileDir>
                             </build>
                         </image>
+                        <authConfig>
+                            <username>${registry.username}</username>
+                            <password>${registry.password}</password>
+                        </authConfig>
                     </images>
                 </configuration>
             </plugin>
@@ -210,7 +216,7 @@ target/docker/
             </build>
         </profile>
 ```
-6. Add a profile for building and pushing images
+7. Add a profile for building and pushing images
 ```
         <profile>
             <id>buildAndPushImage</id>
@@ -235,11 +241,11 @@ target/docker/
             </build>
         </profile>
 ```
-7. Build docker image
+8. Build docker image
 ```
 mvn clean install -PbuildImage -Dimage.repository=DockerhubId
 ```
-8. Build docker image and push it to dockerhub
+9. Build docker image and push it to dockerhub
 ```
 mvn clean install -PbuildAndPushImage -Dimage.repository=DockerhubId
 ```
