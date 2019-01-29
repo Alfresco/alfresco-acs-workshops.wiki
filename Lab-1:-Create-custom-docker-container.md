@@ -195,11 +195,11 @@ target/docker/
                                 <dockerFileDir>${project.basedir}/</dockerFileDir>
                             </build>
                         </image>
-                        <authConfig>
-                            <username>${registry.username}</username>
-                            <password>${registry.password}</password>
-                        </authConfig>
                     </images>
+                    <authConfig>
+                        <username>${registry.username}</username>
+                        <password>${registry.password}</password>
+                    </authConfig>
                 </configuration>
             </plugin>
 ```
