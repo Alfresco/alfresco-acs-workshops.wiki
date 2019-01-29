@@ -159,6 +159,7 @@ Message: 'Hello from JS!' 'HelloFromJava'
 ```
 <properties>
     <image.name>ace-hello-world</image.name>
+    <image.tag>latest</image.tag>
     <dependency.fabric8.version>3.5.37</dependency.fabric8.version>
 </properties>
 ```
@@ -176,7 +177,7 @@ target/docker/
                 <configuration>
                     <images>
                         <image>
-                            <name>${image.repository}/${image.name}</name>
+                            <name>${image.repository}/${image.name}:${image.tag}</name>
                             <build>
                                 <dockerFileDir>${project.basedir}/</dockerFileDir>
                             </build>
@@ -236,11 +237,11 @@ target/docker/
 ```
 7. Build docker image
 ```
-mvn clean install -PbuildImage -Dimage.registry=DockerhubId
+mvn clean install -PbuildImage -Dimage.repository=DockerhubId
 ```
 8. Build docker image and push it to dockerhub
 ```
-mvn clean install -PbuildAndPushImage -Dimage.registry=DockerhubId
+mvn clean install -PbuildAndPushImage -Dimage.repository=DockerhubId
 ```
 
 <details>
