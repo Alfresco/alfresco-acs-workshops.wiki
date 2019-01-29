@@ -168,11 +168,11 @@ Message: 'Hello from JS!' 'HelloFromJava'
 1. Into hello-world-amp/repo-amp/pom.xml add following properties used by the fabric8 plugin
 ```
 <properties>
-    <image.repository>aepure</image.repository>
+    <image.repository>DockerhubId</image.repository>
     <image.name>ace-hello-world</image.name>
     <image.tag>latest</image.tag>
-    <registry.username>myUsername</registry.username>
-    <registry.password>myPassword</registry.password>
+    <registry.username>DockerhubId</registry.username>
+    <registry.password>DockerhubPassword</registry.password>
     <dependency.fabric8.version>3.5.37</dependency.fabric8.version>
 </properties>
 ```
