@@ -149,15 +149,10 @@ Message: 'Hello from JS!' 'HelloFromJava'
 ```
 
 ### Add fabric8-maven-plugin:
-1. Into hello-world-amp/pom.xml add the following property
+1. Into hello-world-amp/repo-amp/pom.xml add following properties used by the fabric8 plugin
 ```
 <properties>
     <image.repository>aepure</image.repository>
-</properties>
-```
-2. Into hello-world-amp/repo-amp/pom.xml add following properties used by the fabric8 plugin
-```
-<properties>
     <image.name>ace-hello-world</image.name>
     <image.tag>latest</image.tag>
     <registry.username></registry.username>
@@ -165,12 +160,12 @@ Message: 'Hello from JS!' 'HelloFromJava'
     <dependency.fabric8.version>3.5.37</dependency.fabric8.version>
 </properties>
 ```
-3. Create a Dockerfile for the repo amp *hello-world-amp/repo-amp/Dockerfile*
-4. Add .maven-dockerignore file to repo-amp project
+2. Create a Dockerfile for the repo amp *hello-world-amp/repo-amp/Dockerfile*
+3. Add .maven-dockerignore file to repo-amp project
 ```
 target/docker/
 ```
-5. Add maven-fabric8-plugin into repo-amp/pom.xml <build> section
+4. Add maven-fabric8-plugin into repo-amp/pom.xml <build> section
 ```
             <plugin>
                 <groupId>io.fabric8</groupId>
@@ -192,7 +187,7 @@ target/docker/
                 </configuration>
             </plugin>
 ```
-6. Add a profile for only building the image
+5. Add a profile for only building the image
 ```
         <profile>
             <id>buildImage</id>
@@ -216,7 +211,7 @@ target/docker/
             </build>
         </profile>
 ```
-7. Add a profile for building and pushing images
+6. Add a profile for building and pushing images
 ```
         <profile>
             <id>buildAndPushImage</id>
@@ -241,11 +236,11 @@ target/docker/
             </build>
         </profile>
 ```
-8. Build docker image
+7. Build docker image
 ```
 mvn clean install -PbuildImage -Dimage.repository=DockerhubId
 ```
-9. Build docker image and push it to dockerhub
+8. Build docker image and push it to dockerhub
 ```
 mvn clean install -PbuildAndPushImage -Dimage.repository=DockerhubId
 ```
